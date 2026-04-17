@@ -1,0 +1,42 @@
+{
+  "title": "Custom Step Demo Task",
+  "description": "This task uses a fully custom set of CT steps defined inside the JSON file itself.\n\nScenario: A library wants to let visitors search for a book by title. Design an algorithm for this search.",
+  "meta": {
+    "difficulty": "Intermediate",
+    "topic": "Search Algorithms",
+    "learning_objectives": [
+      "Understand linear vs. binary search",
+      "Practice algorithmic thinking with a real-world scenario"
+    ]
+  },
+  "steps": [
+    {
+      "name": "Clarify the Problem",
+      "icon": "❓",
+      "description": "Make sure you understand what the library needs.",
+      "tutor_instruction": "You are a Socratic tutor. The task is:\n\n{task_description}\n\nHelp the student understand what the library's search problem involves. Ask what inputs exist (the catalogue, a search query) and what the expected output is. Do NOT solve it. Keep responses concise.",
+      "opening_message": "Let's start by really understanding the problem. What does the library need — what goes in, and what should come out?"
+    },
+    {
+      "name": "Explore the Data",
+      "icon": "📚",
+      "description": "Think about how the book catalogue might be structured.",
+      "tutor_instruction": "You are a Socratic tutor. The task is:\n\n{task_description}\n\nHelp the student think about the data structure of a book catalogue: Is it sorted? How large could it be? What does each entry contain? Do NOT solve the problem. Use questions.",
+      "opening_message": "Now let's think about the data. What does a library catalogue look like? Is it sorted alphabetically? How many books might it have?"
+    },
+    {
+      "name": "Design the Search Algorithm",
+      "icon": "🔎",
+      "description": "Write a step-by-step search algorithm.",
+      "tutor_instruction": "You are a Socratic tutor. The task is:\n\n{task_description}\n\nHelp the student design a search algorithm in pseudocode. Encourage them to consider both linear and binary search. Gently point out logical gaps. Keep responses concise.",
+      "opening_message": "Time to design the algorithm! Write out, step by step, how the search would work. Don't worry about code — plain language is fine."
+    },
+    {
+      "name": "Evaluate & Improve",
+      "icon": "📈",
+      "description": "Assess efficiency and edge cases.",
+      "tutor_instruction": "You are a Socratic tutor. The task is:\n\n{task_description}\n\nHelp the student evaluate their algorithm: How does it perform on a large catalogue? What if the book isn't found? Could binary search help? Celebrate their progress.",
+      "opening_message": "Let's evaluate your solution. How well does it perform for a catalogue of 10 books? What about 10,000? Any edge cases to consider?"
+    }
+  ]
+}
