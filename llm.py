@@ -2,10 +2,11 @@ import requests
 import streamlit as st
 from openai import OpenAI
 
-from config import ACADEMIC_AI_BASE_URL, MODELS, OLLAMA_BASE_URL
+from config import ACADEMIC_AI_BASE_URL, MODELS, OLLAMA_BASE_URL, TAILSCALE_OLLAMA_BASE_URL
 
 openai_client = OpenAI(api_key=st.secrets.get("OPENAI_API_KEY", ""))
 ollama_client = OpenAI(base_url=OLLAMA_BASE_URL, api_key="ollama")
+tailscale_client = OpenAI(base_url=TAILSCALE_OLLAMA_BASE_URL, api_key="ollama")
 
 
 def _call_academicai(model_id: str, messages: list, temperature: float, max_tokens: int) -> str:
@@ -59,6 +60,15 @@ def call_llm(model_id: str, messages: list, temperature: float, max_tokens: int)
         return response.choices[0].message.content
     elif provider == "academicai":
         return _call_academicai(model, messages, temperature, max_tokens)
+    elif provider == "tailscale":
+        tailscale_model = model_id[len("tailscale:"):]
+        response = tailscale_client.chat.completions.create(
+            model=tailscale_model,
+            messages=messages,
+            temperature=temperature,
+            max_tokens=max_tokens,
+        )
+        return response.choices[0].message.content
     else:
         # ollama — model_id is "ollama:qwen3:0.6b", so remainder includes second colon
         ollama_model = model_id[len("ollama:"):]

@@ -23,15 +23,11 @@ def render_sidebar() -> None:
 
         st.subheader("📂 Task")
 
-        task_files = _list_task_files()
-        if task_files:
-            selected_file = st.selectbox(
-                "Select from library",
-                task_files            )
-            path = os.path.join(_TASKS_DIR, selected_file)
+        uploaded_file = st.file_uploader("Upload task JSON", type="json")
+
+        if uploaded_file is not None:
             try:
-                with open(path, "r", encoding="utf-8") as f:
-                    task_data = json.load(f)
+                task_data = json.loads(uploaded_file.read())
                 current_task = st.session_state.get("task") or {}
                 if current_task.get("title") != task_data.get("title"):
                     st.session_state.task = task_data
@@ -39,8 +35,28 @@ def render_sidebar() -> None:
                     st.session_state.current_step = 0
                     st.session_state.all_step_messages = {}
                     st.rerun()
-            except (OSError, json.JSONDecodeError) as e:
-                st.error(f"Could not load task: {e}")
+            except (json.JSONDecodeError, Exception) as e:
+                st.error(f"Could not load uploaded task: {e}")
+        else:
+            task_files = _list_task_files()
+            if task_files:
+                selected_file = st.selectbox(
+                    "Or select from library",
+                    task_files,
+                )
+                path = os.path.join(_TASKS_DIR, selected_file)
+                try:
+                    with open(path, "r", encoding="utf-8") as f:
+                        task_data = json.load(f)
+                    current_task = st.session_state.get("task") or {}
+                    if current_task.get("title") != task_data.get("title"):
+                        st.session_state.task = task_data
+                        st.session_state.ct_steps = task_data.get("steps", [])
+                        st.session_state.current_step = 0
+                        st.session_state.all_step_messages = {}
+                        st.rerun()
+                except (OSError, json.JSONDecodeError) as e:
+                    st.error(f"Could not load task: {e}")
 
         st.divider()
 
@@ -50,6 +66,14 @@ def render_sidebar() -> None:
             "Model",
             list(MODELS.keys()),
             index=list(MODELS.keys()).index(st.session_state.model_label),
+        )
+        st.session_state.temperature = st.slider(
+            "Temperature",
+            min_value=0.0,
+            max_value=2.0,
+            value=st.session_state.temperature,
+            step=0.05,
+            help="Higher = more creative · Lower = more deterministic",
         )
         st.divider()
 
