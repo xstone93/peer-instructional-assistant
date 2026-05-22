@@ -4,13 +4,23 @@ from sidebar import render_sidebar
 from ui import render_task_header, render_step_chat, render_navigation, render_footer
 
 # ─── Page Config ───────────────────────────────────────────────────────────────
-st.set_page_config(page_title="CT Agent", layout="wide")
+st.set_page_config(page_title="CT Agent", layout="wide", initial_sidebar_state="collapsed")
 
 init_session()
 render_sidebar()
 
 # ─── Main Area ─────────────────────────────────────────────────────────────────
-st.title("🧠 PIA - Computational Thinking Agent")
+_task = st.session_state.get("task")
+if _task:
+    _agents = _task.get("agents") or {}
+    _primary = _agents.get("primary", {}) if isinstance(_agents, dict) else {}
+    _name = _primary.get("name") or ("AILA" if _task.get("agent_role") == "learner" else "PIA")
+    _role_label = {"tutor": "Tutoring Agent", "learner": "Learner Agent"}.get(
+        _task.get("agent_role", ""), "CT Agent"
+    )
+    st.title(f"\U0001f9e0 {_name} \u2013 {_role_label}")
+else:
+    st.title("\U0001f9e0 CT Agent")
 
 if st.session_state.task is None:
     st.info("Select a task from the library in the sidebar to begin.")

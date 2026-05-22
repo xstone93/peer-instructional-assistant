@@ -13,6 +13,8 @@ def init_session() -> None:
         "model_label": list(MODELS.keys())[1],
         "temperature": TEMPERATURE,
         "max_tokens": MAX_TOKENS,
+        "guardrail_enabled": True,
+        "guardrail_model_label": list(MODELS.keys())[0],
     }
     for k, v in defaults.items():
         if k not in st.session_state:

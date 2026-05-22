@@ -9,11 +9,23 @@ from logger import init_log
 _TASKS_DIR = os.path.join(os.path.dirname(__file__), "tasks")
 
 
-def _list_task_files() -> list[str]:
-    """Return sorted list of .json filenames in the tasks/ folder."""
+def _list_tasks() -> list[tuple[str, str, str]]:
+    """Return sorted list of (filename, title, agent_role) for each task JSON in the tasks/ folder."""
     if not os.path.isdir(_TASKS_DIR):
         return []
-    return sorted(f for f in os.listdir(_TASKS_DIR) if f.endswith(".json"))
+    result = []
+    for filename in sorted(f for f in os.listdir(_TASKS_DIR) if f.endswith(".json")):
+        path = os.path.join(_TASKS_DIR, filename)
+        try:
+            with open(path, "r", encoding="utf-8") as f:
+                data = json.load(f)
+            title = data.get("title", filename)
+            role = data.get("agent_role", "")
+        except (OSError, json.JSONDecodeError):
+            title = filename
+            role = ""
+        result.append((filename, title, role))
+    return result
 
 
 def render_sidebar() -> None:
@@ -38,11 +50,16 @@ def render_sidebar() -> None:
             except (json.JSONDecodeError, Exception) as e:
                 st.error(f"Could not load uploaded task: {e}")
         else:
-            task_files = _list_task_files()
-            if task_files:
+            tasks = _list_tasks()
+            if tasks:
+                _ROLE_BADGE = {"tutor": " [PIA]", "learner": " [AILA]"}
+                task_filenames = [f for f, _, _ in tasks]
+                title_map = {f: t for f, t, _ in tasks}
+                role_map = {f: r for f, _, r in tasks}
                 selected_file = st.selectbox(
                     "Or select from library",
-                    task_files,
+                    task_filenames,
+                    format_func=lambda f: title_map.get(f, f) + _ROLE_BADGE.get(role_map.get(f, ""), ""),
                 )
                 path = os.path.join(_TASKS_DIR, selected_file)
                 try:
@@ -76,6 +93,20 @@ def render_sidebar() -> None:
             help="Higher = more creative · Lower = more deterministic",
         )
         st.divider()
+        
+        st.session_state.guardrail_enabled = st.toggle(
+            "🛡️ Enable Guardrail",
+            value=st.session_state.guardrail_enabled,
+            help="A second LLM call checks each PIA/AILA response for rule violations before showing it.",
+        )
+        if st.session_state.guardrail_enabled:
+            st.session_state.guardrail_model_label = st.selectbox(
+                "Guardrail Model",
+                list(MODELS.keys()),
+                index=list(MODELS.keys()).index(st.session_state.guardrail_model_label),
+                help="Use a fast/cheap model here — GPT-4o recommended.",
+            )
+
 
         # Reset 
         if st.button("🔄 Reset Session", use_container_width=True):

@@ -1,6 +1,9 @@
 MODELS = {
     "GPT-4o (OpenAI)": "openai:gpt-4o",
     "GPT-4o (AcademicAI)": "academicai:gpt-4o",
+    "GPT-5 (AcademicAI)": "academicai:gpt-5",
+    "GPT-5 mini (AcademicAI)": "academicai:gpt-5-mini",
+    "GPT-5 nano (AcademicAI)": "academicai:gpt-5-nano",
     # Local Ollama
     "Mistral (Ollama)": "ollama:mistral",
     # Tailscale Ollama
@@ -23,7 +26,7 @@ MODELS = {
 }
 
 OLLAMA_BASE_URL = "http://localhost:11434/v1"
-TAILSCALE_OLLAMA_BASE_URL = ""
+TAILSCALE_OLLAMA_BASE_URL = "http://100.78.4.119:11434/v1"
 ACADEMIC_AI_BASE_URL = "https://it-u-api.academic-ai.at"
 
 # LLM defaults

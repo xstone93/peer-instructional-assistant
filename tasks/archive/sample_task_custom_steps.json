@@ -7,19 +7,17 @@
     "learning_objectives": [
       "Understand linear vs. binary search",
       "Practice algorithmic thinking with a real-world scenario"
-    ]
+    ],
   },
   "steps": [
     {
       "name": "Clarify the Problem",
-      "icon": "❓",
       "description": "Make sure you understand what the library needs.",
       "tutor_instruction": "You are a Socratic tutor. The task is:\n\n{task_description}\n\nHelp the student understand what the library's search problem involves. Ask what inputs exist (the catalogue, a search query) and what the expected output is. Do NOT solve it. Keep responses concise.",
       "opening_message": "Let's start by really understanding the problem. What does the library need — what goes in, and what should come out?"
     },
     {
       "name": "Explore the Data",
-      "icon": "📚",
       "description": "Think about how the book catalogue might be structured.",
       "tutor_instruction": "You are a Socratic tutor. The task is:\n\n{task_description}\n\nHelp the student think about the data structure of a book catalogue: Is it sorted? How large could it be? What does each entry contain? Do NOT solve the problem. Use questions.",
       "opening_message": "Now let's think about the data. What does a library catalogue look like? Is it sorted alphabetically? How many books might it have?"
